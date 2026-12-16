@@ -1,9 +1,6 @@
 name: CI
 
 on:
-  push:
-    branches-ignore:
-      - main
   pull_request:
   workflow_dispatch:
 
@@ -67,3 +64,12 @@ jobs:
           done
           docker logs app
           exit 1
+  trigger:
+    uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1.0.0
+    needs: smoke-test
+    if: github.event_name == 'pull_request'
+    permissions:
+      id-token: write
+    with:
+      workflow_type: deploy
+      target_repository: entur/osstestespen-internal
