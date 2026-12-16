@@ -67,3 +67,11 @@ jobs:
           done
           docker logs app
           exit 1
+  trigger:
+    uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1.0.0
+    needs: docker-build
+    permissions:
+      id-token: write
+    with:
+      workflow_type: deploy
+      target_repository: entur/osstestespen-internal
